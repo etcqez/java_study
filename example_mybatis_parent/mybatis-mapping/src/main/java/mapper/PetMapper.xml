@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.PetMapper">
+
+    <resultMap id="PetResultMap" type="Pet">
+        <id property="id" column="id"/>
+        <result property="nickname" column="nickname"/>
+        <association property="user" column="user_id" select="mapper.UserMapper.getUserById"/>
+    </resultMap>
+
+    <select id="getPetByUserId" parameterType="Integer" resultMap="PetResultMap">
+        select *  From  mybatis_pet where user_id = #{userId}
+    </select>
+
+    <select id="getPetById" parameterType="Integer" resultMap="PetResultMap">
+        select *  From  mybatis_pet where id=#{id}
+    </select>
+</mapper>

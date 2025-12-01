@@ -1,0 +1,24 @@
+server:
+  port: 10002
+
+spring:
+  application:
+    name: member-service-provider
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://localhost:3306/e_commerce_center_db?useSSL=false&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.example.springcloud.entity
+
+eureka:
+  client:
+    #将自己注册到Eureka-Server
+    register-with-eureka: true
+    #表示从Eureka-Server抓取注册信息
+    #如果是单节点，是可以配置的，但是如果是一个集群，则必须配置true，才能配合Ribbon使用负载均衡
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka9001.com:9001/eureka,http://eureka9002.com:9002/eureka

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.PersonMapper">
+
+    <resultMap id="PersonResultMap" type="Person">
+        <!--<result property="id" column="id"/>-->
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <association property="card" javaType="IdenCard">
+            <result property="id" column="id"/>
+            <result property="card_sn" column="card_sn"/>
+        </association>
+    </resultMap>
+
+    <select id="getPersonById" parameterType="Integer" resultMap="PersonResultMap">
+        select * from person,idencard where person.id = #{id} and person.card_id = idencard.id;
+    </select>
+
+    <resultMap id="PersonResultMap2" type="Person">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <association property="card" column="card_id" select="mapper.IdenCardMapper.getIdenCardById"/>
+    </resultMap>
+
+    <select id="getPersonById2" parameterType="Integer" resultMap="PersonResultMap2">
+        select * from person where id = #{id}
+    </select>
+
+    <select id="getPersonByCardId" parameterType="Integer" resultType="Person">
+        select * from person where card_id = #{cardId}
+    </select>
+
+</mapper>

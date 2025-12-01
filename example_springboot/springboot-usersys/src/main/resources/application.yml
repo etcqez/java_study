@@ -1,0 +1,40 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/spring_boot?useSSL=false&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.jdbc.Driver
+#    druid:
+#      stat-view-servlet:
+#        enabled: true
+#        login-username: root
+#        login-password: root
+#        reset-enable: false
+#      web-stat-filter:
+#        enabled: true
+#        url-pattern: /*
+#        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+#      filter:
+#        stat:
+#          slow-sql-millis: 1000
+#          log-slow-sql: true
+#          enabled: true
+#        wall:
+#          enabled: true
+#          config:
+#            drop-table-allow: false
+##            select-all-column-allow: false #拦截select *
+
+#server:
+#  port: 9999
+#  tomcat:
+#    threads:
+#      max: 10 #最大工作线程
+#      min-spare: 5 #最小工作线程
+#    accept-count: 200 #tomcat启动前线程达到最大值，接受排队的个数
+#    max-connections: 2000 #最大连接数，并发数
+#    connection-timeout: 10000 #最大连接超时时间，单位是毫秒

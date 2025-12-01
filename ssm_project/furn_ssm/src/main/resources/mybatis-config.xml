@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+    <settings>
+        <setting name="logImpl" value="STDOUT_LOGGING"/>
+    </settings>
+
+    <typeAliases>
+        <package name="org.example.furn.bean"/>
+    </typeAliases>
+
+    <!--    
+    1. plugin标签需要放在typeAliases标签后，是doctype约束的
+    2. 配置分页拦截器
+    -->
+    <plugins>
+        <plugin interceptor="com.github.pagehelper.PageInterceptor">
+            <!--
+            配置分页合理化
+            1. 如果用户请求的pageNum > page，就显示查询最后一页
+            2. 如果用户请求的pageNum < 0，就显示查询第一页
+            -->
+            <property name="reasonable" value="true"/>
+        </plugin>
+    </plugins>
+</configuration>

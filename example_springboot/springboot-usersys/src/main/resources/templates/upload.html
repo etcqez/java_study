@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>upload</title>
+</head>
+<body>
+<form action="#" th:action="@{/upload}" method="post" enctype="multipart/form-data">
+  用户名 <input type="text" name="name"><br>
+  头像 <input type="file" name="header"><br>
+<!--    多个文件-->
+  宠物 <input type="file" name="photos" multiple><br>
+    <input type="submit" value="注册"/>
+    <input type="reset" value="重新填写"/>
+</form>
+</body>
+</html>

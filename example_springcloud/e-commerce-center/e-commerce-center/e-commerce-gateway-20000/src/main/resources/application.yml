@@ -1,0 +1,50 @@
+server:
+  port: 20000
+
+spring:
+  application:
+    name: e-commerce-gateway-20000
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: member_route01
+          #1. lb：协议名
+          #2. member-service-provider 服务名(小写)
+          uri: lb://member-service-provider
+          predicates:
+            - Path=/member/get/**
+#            - After=2025-11-27T13:14:18.087+08:00[Asia/Shanghai] #只处理在这个时间之后的请求
+#            - Between=2025-11-27T13:14:18.087+08:00[Asia/Shanghai],2025-11-28T13:14:18.087+08:00[Asia/Shanghai]
+#            判断是否包含某个cookie
+#            - Cookie=user, example
+#            - Header=X-Request-Id, hello
+#            - Host=**.example.**
+#            - Method=POST, GET
+#            - Query=email, [\w-]+@([a-zA-Z]+\.)+[a-zA-Z]+ #用正则匹配请求参数(浏览器地址后面的)
+#            - RemoteAddr=127.2.0.01 #客户端ip(调用端)
+#          filters:
+#            #用过滤器，给请求统一增加请求参数
+#            - AddRequestParameter=color, blue
+#            - AddRequestParameter=address, beijing
+
+        - id: member_route02
+#          uri: http://localhost:10000
+          uri: lb://member-service-provider
+          predicates:
+            - Path=/member/save
+
+eureka:
+  client:
+    #将自己注册到Eureka-Server
+    register-with-eureka: true
+    #表示从Eureka-Server抓取注册信息
+    #如果是单节点，是可以配置的，但是如果是一个集群，则必须配置true，才能配合Ribbon使用负载均衡
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka9001.com:9001/eureka,http://eureka9002.com:9002/eureka
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1

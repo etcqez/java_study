@@ -1,0 +1,48 @@
+package org.example.springcloud.controller;
+
+import lombok.extern.slf4j.Slf4j;
+import org.example.springcloud.entity.Member;
+import org.example.springcloud.entity.Result;
+import org.example.springcloud.service.MemberService;
+import org.springframework.web.bind.annotation.*;
+
+import javax.annotation.Resource;
+import java.util.concurrent.TimeUnit;
+
+@RestController
+@Slf4j
+public class MemberController {
+
+    @Resource
+    private MemberService memberService;
+
+    @PostMapping("/member/save")
+    public Result save(@RequestBody Member member) {
+        log.info("service-provider member = {}", member);
+        int save = memberService.save(member);
+        if (save > 0) {
+            return Result.success("添加会员成功", save);
+        } else {
+            return Result.error("401", "添加会员失败");
+        }
+    }
+
+    @GetMapping("/member/get/{id}")
+    public Result getMemberById(@PathVariable("id") Long id) {
+
+//        //模拟超时，休眠5s
+//        try {
+//            TimeUnit.MILLISECONDS.sleep(5000);
+//        } catch (InterruptedException e) {
+//            throw new RuntimeException(e);
+//        }
+
+        Member member = memberService.queryMemberById(id);
+        if (member != null) {
+            return Result.success("查询会员成功 member-service-provider-10002", member);
+        } else {
+            return Result.error("402", "ID = " + id + " 不存在");
+        }
+    }
+
+}

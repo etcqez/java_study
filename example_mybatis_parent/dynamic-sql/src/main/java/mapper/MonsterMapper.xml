@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.MonsterMapper">
+
+    <!--public List<Monster> findMonsterByAge(Integer age);-->
+    <select id="findMonsterByAge" resultType="Monster" parameterType="Integer">
+        <!--查询全部-->
+        select * from monster where 1=1
+        <!--如果按照以前的配置，在test表达式是取不出参值-->
+        <!--使用 @Param-->
+        <if test="age >= 0">
+            and age>#{age}
+        </if>
+    </select>
+
+    <!--List<Monster> findMonsterByIdAndName(Monster monster);-->
+    <select id="findMonsterByIdAndName" parameterType="Monster" resultType="Monster">
+        select * from monster
+        <where>
+            <!--<if test="age >= 0">-->
+            <!--Integer的默认值为0-->
+            <!--不能使用 >= -->
+            <if test="age > 0">
+                and age>#{age}
+            </if>
+            <if test="name != null and name != ''">
+                and name=#{name}
+            </if>
+        </where>
+    </select>
+
+    <select id="findMonsterByAgeOrName_choose" parameterType="map" resultType="Monster">
+        select * from monster
+        <choose>
+            <when test="name != null and name!=''">
+                where name=#{name}
+            </when>
+            <when test="age > 0">
+                where age > #{age}
+            </when>
+            <otherwise>
+                where salary >= 10000
+            </otherwise>
+        </choose>
+    </select>
+
+    <select id="findMonsterById_forEach" parameterType="map" resultType="Monster">
+        select * from monster
+        <where>
+            <if test="ids != null and ids != ''">
+                id in 
+                <foreach collection="ids" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </select>
+
+    <select id="findMonsterByName_Trim" parameterType="map" resultType="Monster">
+        select * from monster
+        <trim prefix="where" prefixOverrides="and|or|example">
+            <if test="name != null and name != ''">
+                example name=#{name}
+            </if>
+            <if test="age > 0">
+                or age > #{age}
+            </if>
+        </trim>
+    </select>
+
+    <update id="updateMonster_set" parameterType="map">
+        UPDATE `monster`
+        <set>
+            <if test="age != null and age != ''">
+                age=#{age},
+            </if>
+            <if test="birthday != null and birthday != ''">
+                birthday=#{birthday},
+            </if>
+            <if test="email != null and email != ''">
+                email=#{email},
+            </if>
+            <if test="gender != null and gender != ''">
+                gender=#{gender},
+            </if>
+            <if test="name != null and name != ''">
+                name=#{name},
+            </if>
+            <if test="salary != null and salary != ''">
+                salary=#{salary},
+            </if>
+        </set>
+        where id=#{id}
+    </update>
+</mapper>

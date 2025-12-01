@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="mapper.UserMapper">
+    <resultMap id="UserResult" type="User">
+        <id  property="id" column="id"/>
+        <result property="name"  column="name"/>
+
+         <!-- 因为pets属性是集合，因此 这里 需要昌 collection来处理-->
+         <!--ofType="Pet" 指定集合中的数据类型是Pet-->
+         <!--collection 表示 pets 属性是一个 集合-->
+         <collection property="pets" column="id" ofType="Pet" select="mapper.PetMapper.getPetByUserId"/>
+    </resultMap>
+    <select id="getUserById" parameterType="Integer" resultMap="UserResult">
+        select * From mybatis_user where id = #{id}
+    </select>
+
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--MonsterMapper实现 放在这是因为会自动拷贝到类路径-->
+<mapper namespace="org.example.mapper.MonsterMapper">
+    <!--简化只配置结果类型 -->
+    <select id="selectMonsterById" resultType="org.example.entity.Monster">
+        <!--简化 使用? 代替{id}-->
+        SELECT * FROM `monster` WHERE id=?
+    </select>
+</mapper>

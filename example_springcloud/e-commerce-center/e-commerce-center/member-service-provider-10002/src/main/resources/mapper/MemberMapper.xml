@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.springcloud.dao.MemberDao">
+    <select id="queryMemberById" parameterType="Long" resultType="Member">
+        select * from member where id=#{id}
+    </select>
+    <insert id="save" parameterType="Member" useGeneratedKeys="true" keyProperty="id">
+        insert into member(name, pwd, mobile, email, gender)
+        values ( #{name}, md5(#{pwd}), #{mobile}, #{email}, #{gender});
+    </insert>
+</mapper>

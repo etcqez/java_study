@@ -1,0 +1,14 @@
+spring:
+  mvc:
+    #修改静态资源访问路径前缀p
+    static-path-pattern: /xyz/**
+    hiddenmethod:
+      filter:
+        enabled: true
+    view:
+      suffix: .html
+      prefix: /xyz/   #这里需要注意
+  web:
+    resources:
+      #指定静态资源访问路径/位置
+      static-locations: [classpath:/exampleimg/, "classpath:/META-INF/resources/", "classpath:/resources/", "classpath:/static/", "classpath:/public/"]

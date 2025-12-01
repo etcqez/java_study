@@ -1,0 +1,38 @@
+monster:
+  id: 100
+  name: 牛魔王
+  age: 500
+  isMarried: true
+  birth: 2000/11/11
+  #对象
+#  car: {name: 宝马, price: 200000}
+  car:
+    name: 宝马
+    price: 300000
+  #数组
+#  skill: [芭蕉扇,牛魔拳]
+  skill:
+    - 芭蕉扇~
+    - 牛魔拳~
+#  hobby: [喝酒, 吃肉]
+  hobby:
+    - 喝酒~
+    - 吃肉~
+#  wife: {no1: 玉面狐狸, no2: 铁扇公主}
+  wife:
+    no1: 玉面狐狸~
+    no2: 铁扇公主~
+#  salaries: [10000,20000]
+  salaries:
+    - 30000
+    - 40000
+  cars:
+    group1:
+      - {name: 奔驰, price: 300000}
+      - name: 保时捷
+        price: 400000
+    group2:
+      - { name: 奔驰~, price: 300000 }
+      - name: 保时捷~
+        price: 400000
+
