@@ -1,6 +1,6 @@
 package org.example.springcloud;
 
-import org.example.springcloud.controller.MemberController;
+import org.example.springcloud.controller.MemberConsumerController;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -10,7 +10,7 @@ import javax.annotation.Resource;
 public class TestController {
 
     @Resource
-    private MemberController memberController;
+    private MemberConsumerController memberController;
 
     @Test
     public void save() {

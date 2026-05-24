@@ -9,11 +9,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64f33338-dba3-481d-a408-da1d002cd95e" name="Changes" comment="" />
+    <list default="true" id="64f33338-dba3-481d-a408-da1d002cd95e" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../example_horsechessboard/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/e-commerce-nacos-config-client5000/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-nacos-consumer-80/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-nacos-provider-10006/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/seata-order-micro-service-10008/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/seata_account_mincro_service-10012/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/seata_storage_micro_service-10010/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_horsechessboard/src/HorseChessBoard.java" beforeDir="false" afterPath="$PROJECT_DIR$/../example_horsechessboard/src/com/etcqez/HorseChessBoard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-consumer-80/src/main/java/org/example/springcloud/controller/MemberController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-consumer-80/src/main/java/org/example/springcloud/controller/MemberConsumerController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-consumer-80/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-consumer-80/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-consumer-80/src/test/java/org/example/springcloud/TestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/member-service-consumer-80/src/test/java/org/example/springcloud/TestController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../example_springcloud/e-commerce-center/e-commerce-center/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="LogFilters">
     <option name="FILTER_ERRORS" value="false" />
@@ -35,7 +56,10 @@
     &quot;Maven.example_tomcat [clean].executor&quot;: &quot;Run&quot;,
     &quot;Maven.example_tomcat_parent [clean].executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;Tomcat Server.Tomcat 9.0.111.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/f/example_tomcat_parent/example_tomcat/libs&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -151,8 +175,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9f38398b9061-39b83d9b5494-intellij.indexing.shared.core-IU-241.19416.15" />
-        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-IU-241.19416.15" />
+        <option value="bundled-jdk-30f59d01ecdd-cffe25b9f5b3-intellij.indexing.shared.core-IU-253.28294.334" />
+        <option value="bundled-js-predefined-d6986cc7102b-c7e53b3be11b-JavaScript-IU-253.28294.334" />
       </set>
     </attachedChunks>
   </component>
@@ -189,6 +213,10 @@
       <workItem from="1762091653770" duration="1829000" />
       <workItem from="1762094017440" duration="3021000" />
       <workItem from="1762130162561" duration="129000" />
+      <workItem from="1766792081614" duration="657000" />
+      <workItem from="1766827569500" duration="620000" />
+      <workItem from="1766829097285" duration="14000" />
+      <workItem from="1766837359508" duration="40000" />
     </task>
     <servers />
   </component>

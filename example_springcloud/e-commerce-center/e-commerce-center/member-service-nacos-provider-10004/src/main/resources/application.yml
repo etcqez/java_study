@@ -1,0 +1,31 @@
+server:
+  port: 10004
+
+spring:
+  application:
+    name: member-service-nacos-provider
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://localhost:3306/e_commerce_center_db?useSSL=false&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+#    sentinel:
+#      transport:
+#        dashboard: localhost:8080
+#        # 在被监控的微服务对应的主机上启动http server
+#        # 如果sentinel控制台添加了一个限流规则，会把规则数据push给这个http server接收，http server再将这个规则注册到sentinel
+#        port: 8719
+
+#配置暴露所有的监控点
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.example.springcloud.entity
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: '*'

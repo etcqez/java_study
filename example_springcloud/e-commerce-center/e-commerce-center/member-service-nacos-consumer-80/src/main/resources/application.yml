@@ -1,0 +1,37 @@
+server:
+  port: 80
+
+spring:
+  application:
+    name: member-service-nacos-consumer-80
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8080
+        port: 8719
+      datasource:
+        ds1:
+          #流控规则配置是从nacos server配置中心获取
+          nacos:
+            server-addr: localhost:8848
+            data-id: member-service-nacos-consumer-80
+            group-id: DEFAULT_GROUP
+            data-type: json #指定配置流控规则的数据类型
+            rule-type: flow #表示规则的类型是流控规则
+
+#配置暴露所有的监控点
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.example.springcloud.entity
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+#openfeign和sentinel整合，必须配置
+feign:
+  sentinel:
+    enabled: true

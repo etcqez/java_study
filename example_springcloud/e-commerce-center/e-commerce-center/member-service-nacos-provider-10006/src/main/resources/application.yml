@@ -1,0 +1,24 @@
+server:
+  port: 10006
+
+spring:
+  application:
+    name: member-service-nacos-provider
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    url: jdbc:mysql://localhost:3306/e_commerce_center_db?useSSL=false&useUnicode=true&characterEncoding=UTF-8&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+#配置暴露所有的监控点
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: org.example.springcloud.entity
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'

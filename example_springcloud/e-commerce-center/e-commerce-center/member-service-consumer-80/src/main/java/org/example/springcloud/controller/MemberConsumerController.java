@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @Slf4j
-public class MemberController {
+public class MemberConsumerController {
 
     public static final String MEMBER_SERVICE_PROVIDER_URL = "http://MEMBER-SERVICE-PROVIDER";
 

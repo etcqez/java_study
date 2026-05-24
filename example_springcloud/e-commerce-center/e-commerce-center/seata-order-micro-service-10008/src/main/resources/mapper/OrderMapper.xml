@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.springcloud.dao.OrderDao">
+
+    <resultMap id="BaseResultMap" type="org.example.springcloud.entity.Order">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="product_id" property="productId" jdbcType="BIGINT"/>
+        <result column="nums" property="nums" jdbcType="INTEGER"/>
+        <result column="money" property="money" jdbcType="INTEGER"/>
+        <result column="status" property="money" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!--创建订单，它的状态刚开始是0，当扣减库存和扣减用户money都成功，回头把状态修改为1-->
+    <insert id="save">
+        insert into `order` (id, user_id, product_id, nums, money, status)
+        values (null, #{userId}, #{productId}, #{nums}, #{money}, 0);
+    </insert>
+
+    <update id="update">
+        update `order` set status = 1
+        where user_id = #{userId} and status = #{status};
+    </update>
+</mapper>
+
